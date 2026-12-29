@@ -10,6 +10,6 @@ text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', 
 <text x="20" y="30" class="l">FRAMEWORK BACKEND</text>
 <text x="400" y="30" class="m" text-anchor="end">★ 6</text>
 <text x="20" y="56" class="n">ort-rocket</text>
-<text x="20" y="82" class="d">ONNX Runtime provider for vision transformers:</text><text x="20" y="100" class="d">CLIP/SigLIP, SAM, Depth Anything, RF-DETR</text>
+<text x="20" y="82" class="d">An ONNX Runtime execution provider,</text><text x="20" y="100" class="d">mainly for vision models</text>
 <circle cx="25" cy="124" r="5" fill="#f34b7d"/><text x="36" y="128" class="m">C++</text>
 </svg>

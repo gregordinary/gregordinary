@@ -10,6 +10,6 @@ text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', 
 <text x="20" y="30" class="l">DRIVER</text>
 <text x="400" y="30" class="m" text-anchor="end">★ 27</text>
 <text x="20" y="56" class="n">rocket-userspace</text>
-<text x="20" y="82" class="d">librocketnpu: userspace driver, matmul and</text><text x="20" y="100" class="d">on-NPU op library for the rocket driver</text>
+<text x="20" y="82" class="d">The userspace driver library that the</text><text x="20" y="100" class="d">framework backends use to reach the NPU</text>
 <circle cx="25" cy="124" r="5" fill="#555555"/><text x="36" y="128" class="m">C</text>
 </svg>

@@ -17,23 +17,23 @@ OUT = pathlib.Path(__file__).resolve().parent.parent / "cards"
 # Each description is two lines; keep each under ~50 characters so it fits.
 CARDS = [
     ("ggml-rocket", "Framework backend",
-     ["Drop-in ggml backend: runs llama.cpp and",
-      "whisper.cpp prefill on the RK3588 NPU"]),
+     ["A ggml backend that runs llama.cpp and",
+      "whisper.cpp workloads on the NPU"]),
     ("rocket-userspace", "Driver",
-     ["librocketnpu: userspace driver, matmul and",
-      "on-NPU op library for the rocket driver"]),
+     ["The userspace driver library that the",
+      "framework backends use to reach the NPU"]),
     ("ort-rocket", "Framework backend",
-     ["ONNX Runtime provider for vision transformers:",
-      "CLIP/SigLIP, SAM, Depth Anything, RF-DETR"]),
+     ["An ONNX Runtime execution provider,",
+      "mainly for vision models"]),
     ("tflite-rocket", "Framework backend",
-     ["TensorFlow Lite delegate for NPU object",
-      "detection, e.g. in Frigate"]),
+     ["A TensorFlow Lite delegate for object",
+      "detection in applications like Frigate"]),
     ("rknpu-submit", "Driver · vendor kernel",
-     ["Runs the same open NPU stack on a stock",
-      "vendor BSP kernel, no reflash needed"]),
-    ("patches", "Kernel",
-     ["Out-of-tree rocket driver and hardware",
-      "video-transcode patch sets"]),
+     ["Runs the same NPU software on the vendor",
+      "kernel that most Rockchip images ship"]),
+    ("rockchip-npu-notes", "Reference",
+     ["Reference notes on the NPU hardware and",
+      "how to program it"]),
 ]
 
 # GitHub's own palette, so the cards sit naturally on the profile page.
@@ -46,6 +46,9 @@ THEMES = {
 
 LANG_COLORS = {"C": "#555555", "C++": "#f34b7d", "Rust": "#dea584",
                "Shell": "#89e051", "Python": "#3572a5"}
+
+# Shown instead of the language GitHub detects, for repos that aren't code.
+LANG_OVERRIDES = {"rockchip-npu-notes": "Documentation"}
 
 FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
 W, H = 420, 148
@@ -92,7 +95,8 @@ def main():
     for name, layer, lines in CARDS:
         repo = fetch(name)
         for theme, t in THEMES.items():
-            svg = card(name, layer, lines, repo["stargazers_count"], repo["language"], t)
+            svg = card(name, layer, lines, repo["stargazers_count"],
+                       LANG_OVERRIDES.get(name, repo["language"]), t)
             (OUT / f"{name}-{theme}.svg").write_text(svg)
 
 
